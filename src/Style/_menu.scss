@@ -1,0 +1,108 @@
+@use './variaveis' as *;
+
+.menu {
+    background-color: rgba(0, 0, 0, 0.8);
+    height: 130px;
+    width: 80vw;
+    border-radius: 20px;
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    ul {
+        display: flex;
+        flex-direction: row;
+        color: $claro;
+        gap: 150px;
+        padding: 0;
+        margin: 0;
+        flex-wrap: wrap;
+    }
+
+    li {
+        list-style: none;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+
+        figure {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-around;
+            transition: transform 0.3s ease;
+        }
+
+        img {
+            height: 90px;
+            margin: 0;
+            pointer-events: none;
+            transition: transform 0.3s ease;
+        }
+
+        figcaption {
+            text-align: center;
+            color: aliceblue;
+            font-size: 14px;
+        }
+    }
+
+    /* Efeito tipo Mac OS */
+    li:hover {
+        transform: scale(1.2);
+      
+    }
+
+    li:hover~li {
+        transform: scale(1.2);
+    
+    }
+
+    li:hover~li~li {
+        transform: scale(1.1);
+       
+    }
+
+    li:hover img,
+    li:hover figure {
+      
+        transform: inherit;
+    }
+
+    @media (max-width: 768px) {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+
+        li a {
+            font-size: 1rem;
+        }
+
+        .menu {
+            flex-direction: column; 
+            align-items: center;
+            gap: 1rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        gap: 0.5rem;
+
+        li a {
+            font-size: 0.9rem;
+        }
+    }
+
+    .menu li img {
+        width: 60px; 
+        height: auto;
+    }
+}
