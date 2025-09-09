@@ -19,7 +19,7 @@ const imagensFigurinhas = {
 };
 
 // Função auxiliar para normalizar texto (ignora acentos e espaços extras)
-function normalizarTexto(txt) {
+function normalizarTexto(txt = "") {
   return txt
     .trim()
     .toLowerCase()
@@ -30,46 +30,54 @@ function normalizarTexto(txt) {
 export function Missao() {
   const [missaoAtiva, setMissaoAtiva] = useState(null);
   const [resposta, setResposta] = useState("");
-  const [resultado, setResultado] = useState(null);
+  const [resultado, setResultado] = useState(null); // null | "sucesso" | "erro"
+
+  // checa se missão já foi concluída (localStorage)
+  function isMissaoConcluidaById(id) {
+    const inventario = JSON.parse(localStorage.getItem("inventario")) || [];
+    return inventario.some((f) => f.id === id);
+  }
 
   // abre a missão
   function iniciarMissao(m) {
     setMissaoAtiva(m);
     setResposta("");
-    setResultado(null);
+    // se já tiver no inventário, já marca como sucesso (mostra estado concluído)
+    setResultado(isMissaoConcluidaById(m.id) ? "sucesso" : null);
   }
 
   // confere a resposta do jogador
   function verificarResposta() {
-    if (
-      normalizarTexto(resposta) ===
-      normalizarTexto(missaoAtiva.respostaCorreta)
-    ) {
+    if (!missaoAtiva) return;
+
+    if (normalizarTexto(resposta) === normalizarTexto(missaoAtiva.respostaCorreta)) {
       setResultado("sucesso");
 
-      // // Criar figurinha vinculada à missão
-      // const novaFigurinha = {
-      //   id: missaoAtiva.id,
-      //   nome: `Figurinha ${missaoAtiva.respostaCorreta}`,
-      //   imagem: imagensFigurinhas[missaoAtiva.id],
-     // };
+      // Criar figurinha vinculada à missão
+      const novaFigurinha = {
+        id: missaoAtiva.id,
+        nome: `Figurinha ${missaoAtiva.respostaCorreta}`,
+        imagem: imagensFigurinhas[missaoAtiva.id],
+      };
 
-      // // Recupera inventário atual do localStorage
-      // let inventarioAtual = JSON.parse(localStorage.getItem("inventario")) || [];
+      // Recupera inventário atual do localStorage
+      let inventarioAtual = JSON.parse(localStorage.getItem("inventario")) || [];
 
-  //     // Evita duplicar a mesma figurinha
-  //     const jaExiste = inventarioAtual.some(
-  //       (f) => f.id === novaFigurinha.id
-  //     );
+      // Evita duplicar a mesma figurinha
+      const jaExiste = inventarioAtual.some((f) => f.id === novaFigurinha.id);
 
-  //     if (!jaExiste) {
-  //       inventarioAtual = [...inventarioAtual, novaFigurinha];
-  //       localStorage.setItem("inventario", JSON.stringify(inventarioAtual));
-  //     }
-  //   } else {
-  //     setResultado("erro");
-     }
-   }
+      if (!jaExiste) {
+        inventarioAtual = [...inventarioAtual, novaFigurinha];
+        localStorage.setItem("inventario", JSON.stringify(inventarioAtual));
+        // Força re-render com o resultado — já fizemos setResultado acima
+      } else {
+        // já existe — apenas garante estado de sucesso
+        setResultado("sucesso");
+      }
+    } else {
+      setResultado("erro");
+    }
+  }
 
   // fecha o modal
   function fecharModal() {
@@ -91,31 +99,33 @@ export function Missao() {
 
       {/* Modal da missão ativa */}
       {missaoAtiva && (
-        <div className="modal">
-          <div>
+        <div className="modal" role="dialog" aria-modal="true">
+          <div className="modal-conteudo">
             {/* Mostra só a descrição da missão */}
-            <p>{missaoAtiva.descricao}</p>
+            <p className="descricao-missao">{missaoAtiva.descricao}</p>
 
-            {/* Input e botão só aparecem enquanto não tiver resposta */}
-            {!resultado && (
-              <>
-                <input
-                  type="text"
-                  value={resposta}
-                  onChange={(e) => setResposta(e.target.value)}
-                  placeholder="Digite sua resposta"
-                />
-                <button
-                  onClick={verificarResposta}
-                  disabled={resultado === "sucesso"} // desabilita se acertou
-                  className={resultado === "sucesso" ? "btn-disabled" : ""}
-                >
-                  Responder
-                </button>
-              </>
-            )}
+            {/* Área de resposta — sempre renderizada, mas desabilitada quando concluída */}
+            <div className="responder-area">
+              <input
+                type="text"
+                value={resposta}
+                onChange={(e) => setResposta(e.target.value)}
+                placeholder="Digite sua resposta"
+                disabled={resultado === "sucesso"} // desabilita quando já acertou
+                aria-disabled={resultado === "sucesso"}
+              />
 
-            {/* Sucesso */}
+              <button
+                onClick={verificarResposta}
+                disabled={resultado === "sucesso"}
+                aria-disabled={resultado === "sucesso"}
+                className={resultado === "sucesso" ? "btn-disabled" : ""}
+              >
+                {resultado === "sucesso" ? "Concluído" : "Responder"}
+              </button>
+            </div>
+
+            {/* Mensagens */}
             {resultado === "sucesso" && (
               <div className="sucesso">
                 <img src={sucesso} alt="Missão concluída com sucesso" />
@@ -123,7 +133,6 @@ export function Missao() {
               </div>
             )}
 
-            {/* Erro */}
             {resultado === "erro" && (
               <div className="erro">
                 <img src={erro} alt="Resposta incorreta" />
@@ -132,7 +141,9 @@ export function Missao() {
             )}
 
             {/* Botão de fechar */}
-            <button onClick={fecharModal}>Fechar</button>
+            <button onClick={fecharModal} className="fechar-btn">
+              Fechar
+            </button>
           </div>
         </div>
       )}
