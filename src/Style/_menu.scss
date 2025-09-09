@@ -1,108 +1,69 @@
 @use './variaveis' as *;
 
 .menu {
-    background-color: rgba(0, 0, 0, 0.8);
-    height: 130px;
-    width: 80vw;
-    border-radius: 20px;
-    position: fixed;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 800px;
 
-    ul {
-        display: flex;
-        flex-direction: row;
-        color: $claro;
-        gap: 150px;
-        padding: 0;
-        margin: 0;
-        flex-wrap: wrap;
-    }
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 1rem;
+  padding: 1rem;
+}
 
-    li {
-        list-style: none;
-        font-family: Verdana, Geneva, Tahoma, sans-serif;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        cursor: pointer;
-        transition: transform 0.3s ease;
+.menu ul {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap; 
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
 
-        figure {
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-around;
-            transition: transform 0.3s ease;
-        }
+.menu li {
+  flex: 1 1 100px; 
+  text-align: center;
+}
 
-        img {
-            height: 90px;
-            margin: 0;
-            pointer-events: none;
-            transition: transform 0.3s ease;
-        }
+.menu figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  color: white;
+  font-size: 1rem;
+}
 
-        figcaption {
-            text-align: center;
-            color: aliceblue;
-            font-size: 14px;
-        }
-    }
+.menu img {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 0.5rem;
+}
 
-    /* Efeito tipo Mac OS */
-    li:hover {
-        transform: scale(1.2);
-      
-    }
+/* Tablets */
+@media (max-width: 768px) {
+  .menu img {
+    width: 50px;
+    height: 50px;
+  }
+  .menu figure {
+    font-size: 0.9rem;
+  }
+}
 
-    li:hover~li {
-        transform: scale(1.2);
-    
-    }
+/* Celulares pequenos */
+@media (max-width: 480px) {
+  .menu ul {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
 
-    li:hover~li~li {
-        transform: scale(1.1);
-       
-    }
-
-    li:hover img,
-    li:hover figure {
-      
-        transform: inherit;
-    }
-
-    @media (max-width: 768px) {
-        flex-direction: column;
-        align-items: center;
-        gap: 1rem;
-
-        li a {
-            font-size: 1rem;
-        }
-
-        .menu {
-            flex-direction: column; 
-            align-items: center;
-            gap: 1rem;
-        }
-    }
-
-    @media (max-width: 480px) {
-        gap: 0.5rem;
-
-        li a {
-            font-size: 0.9rem;
-        }
-    }
-
-    .menu li img {
-        width: 60px; 
-        height: auto;
-    }
+  .menu li {
+    flex: none;
+    width: 100%;
+  }
 }

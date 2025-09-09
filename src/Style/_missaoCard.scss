@@ -10,19 +10,18 @@
   max-width: 1000px;
   margin: 2rem auto 7rem auto;
   overflow-y: auto;
-  max-height: 70vh;
+  max-height: 80vh;
   /* scroll controlado */
 
   /* scroll estilizado */
   scrollbar-width: thin;
-  scrollbar-color: #ff3d7f transparent;
-
+  scrollbar-color:$destaque-rosa;
   &::-webkit-scrollbar {
     width: 8px;
   }
 
   &::-webkit-scrollbar-thumb {
-    background-color: #ff3d7f;
+    background-color: $destaque-rosa;
     border-radius: 10px;
   }
 
@@ -48,7 +47,7 @@
 
 /* CARD */
 .missao-card {
-  background-color: #e2e7ed;
+  background-color:$claro;
   color: #222;
   border-radius: 16px;
   overflow: hidden;

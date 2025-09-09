@@ -41,43 +41,35 @@ export function Missao() {
 
   // confere a resposta do jogador
   function verificarResposta() {
-    console.log("Resposta digitada:", resposta);
-    console.log("Resposta correta esperada:", missaoAtiva.respostaCorreta);
-
     if (
       normalizarTexto(resposta) ===
       normalizarTexto(missaoAtiva.respostaCorreta)
     ) {
       setResultado("sucesso");
 
-      // Criar figurinha vinculada à missão
-      const novaFigurinha = {
-        id: missaoAtiva.id,
-        nome: `Figurinha ${missaoAtiva.respostaCorreta}`,
-        imagem: imagensFigurinhas[missaoAtiva.id],
-      };
+      // // Criar figurinha vinculada à missão
+      // const novaFigurinha = {
+      //   id: missaoAtiva.id,
+      //   nome: `Figurinha ${missaoAtiva.respostaCorreta}`,
+      //   imagem: imagensFigurinhas[missaoAtiva.id],
+     // };
 
-      // Recupera inventário atual do localStorage
-      let inventarioAtual = JSON.parse(localStorage.getItem("inventario")) || [];
+      // // Recupera inventário atual do localStorage
+      // let inventarioAtual = JSON.parse(localStorage.getItem("inventario")) || [];
 
-      // Evita duplicar a mesma figurinha
-      const jaExiste = inventarioAtual.some(
-        (f) => f.id === novaFigurinha.id
-      );
+  //     // Evita duplicar a mesma figurinha
+  //     const jaExiste = inventarioAtual.some(
+  //       (f) => f.id === novaFigurinha.id
+  //     );
 
-      if (!jaExiste) {
-        inventarioAtual = [...inventarioAtual, novaFigurinha];
-        localStorage.setItem("inventario", JSON.stringify(inventarioAtual));
-        console.log("✅ Figurinha adicionada ao inventário:", novaFigurinha);
-        console.log("📦 Inventário atualizado:", inventarioAtual);
-      } else {
-        console.log("⚠️ Figurinha já conquistada, não foi duplicada.");
-      }
-    } else {
-      setResultado("erro");
-      console.log("❌ Resposta incorreta, nada foi salvo.");
-    }
-  }
+  //     if (!jaExiste) {
+  //       inventarioAtual = [...inventarioAtual, novaFigurinha];
+  //       localStorage.setItem("inventario", JSON.stringify(inventarioAtual));
+  //     }
+  //   } else {
+  //     setResultado("erro");
+     }
+   }
 
   // fecha o modal
   function fecharModal() {
@@ -101,10 +93,10 @@ export function Missao() {
       {missaoAtiva && (
         <div className="modal">
           <div>
-            <h3>{missaoAtiva.titulo}</h3>
+            {/* Mostra só a descrição da missão */}
             <p>{missaoAtiva.descricao}</p>
 
-            {/* Input só aparece enquanto não tiver resposta */}
+            {/* Input e botão só aparecem enquanto não tiver resposta */}
             {!resultado && (
               <>
                 <input
@@ -113,7 +105,13 @@ export function Missao() {
                   onChange={(e) => setResposta(e.target.value)}
                   placeholder="Digite sua resposta"
                 />
-                <button onClick={verificarResposta}>Responder</button>
+                <button
+                  onClick={verificarResposta}
+                  disabled={resultado === "sucesso"} // desabilita se acertou
+                  className={resultado === "sucesso" ? "btn-disabled" : ""}
+                >
+                  Responder
+                </button>
               </>
             )}
 
