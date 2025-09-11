@@ -5,6 +5,12 @@ import { MissaoModal } from '../Componentes/MissaoModal';
 
 export function MissaoTeste() {
   const [missaoSelecionada, setMissaoSelecionada] = useState(null);
+  const [missoesConcluidas, setMissoesConcluidas] = useState([]); // ✅ novo estado
+
+  const concluirMissao = (id) => {
+    setMissoesConcluidas((prev) => [...prev, id]); // adiciona id no array
+    setMissaoSelecionada(null); // fecha modal
+  };
 
   return (
     <section className='conteiner'>
@@ -15,6 +21,7 @@ export function MissaoTeste() {
             key={m.id} 
             missao={m}  
             onIniciarMissao={setMissaoSelecionada} 
+            concluida={missoesConcluidas.includes(m.id)} 
           />
         ))}
       </div>
@@ -23,8 +30,9 @@ export function MissaoTeste() {
         <MissaoModal 
           missao={missaoSelecionada} 
           onClose={() => setMissaoSelecionada(null)} 
+          onConcluir={() => concluirMissao(missaoSelecionada.id)} 
         />
       )}
     </section>
-  )
+  );
 }
