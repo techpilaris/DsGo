@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { missoes } from '../Dados/dadosMissao';
-import { MissaoCardTeste } from '../Componentes/MissaoCard';
+import { MissaoCard } from '../Componentes/MissaoCard';
 import { MissaoModal } from '../Componentes/MissaoModal';
 
 export function Missao() {
@@ -17,7 +17,7 @@ export function Missao() {
       <h2>Missões</h2>
       <div className="missoes-grid">
         {missoes.map((m) => (
-          <MissaoCardTeste 
+          <MissaoCard
             key={m.id} 
             missao={m}  
             onIniciarMissao={setMissaoSelecionada} 
