@@ -11,9 +11,6 @@
   margin: 2rem auto 7rem auto;
   overflow-y: auto;
   max-height: 80vh;
-  /* scroll controlado */
-
-  /* scroll estilizado */
   scrollbar-width: thin;
   scrollbar-color:$destaque-rosa;
   &::-webkit-scrollbar {
@@ -39,10 +36,11 @@
 }
 
 /* GRID DE MISSÕES */
-.missoes-grid {
+.itens-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 2rem;
+  list-style-type: none;
 }
 
 /* CARD */

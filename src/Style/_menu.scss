@@ -2,68 +2,154 @@
 
 .menu {
   position: fixed;
-  bottom: 20px;
+  bottom: 16px;
   left: 50%;
   transform: translateX(-50%);
-  width: 90%;
-  max-width: 800px;
+  width: min(94%, 820px);
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 1.25rem;
+  padding: 0.75rem 1rem;
+  z-index: 1000;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
 
-  background: rgba(0, 0, 0, 0.7);
-  border-radius: 1rem;
-  padding: 1rem;
-}
+  ul {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
 
-.menu ul {
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  gap: 1.5rem;
-  flex-wrap: wrap; 
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
+  li {
+    flex: 1 1 84px;
+    max-width: 120px;
+    display: flex;
+    justify-content: center;
+  }
 
-.menu li {
-  flex: 1 1 100px; 
-  text-align: center;
-}
+  a,
+  button {
+    min-height: 44px;
+    width: 100%;
+    text-decoration: none;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.35rem 0.5rem;
+    border-radius: 0.85rem;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
 
-.menu figure {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 0;
-  color: white;
-  font-size: 1rem;
-}
+    &:hover,
+    &:focus-visible {
+      background: rgba(255, 255, 255, 0.14);
+      transform: translateY(-8px) scale(1.14);
+    }
 
-.menu img {
-  width: 60px;
-  height: 60px;
-  margin-bottom: 0.5rem;
+    &:focus-visible {
+      outline: 3px solid $amarelo;
+      outline-offset: 2px;
+    }
+  }
+
+  /* Efeito Dock sutil nos itens adjacentes quando um item recebe hover/foco */
+  li:has(> :hover) + li > :is(a, button),
+  li:has(> :focus-visible) + li > :is(a, button),
+  li:has(+ li > :hover) > :is(a, button),
+  li:has(+ li > :focus-visible) > :is(a, button) {
+    transform: translateY(-4px) scale(1.06);
+  }
+
+  figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  img {
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+    margin-bottom: 0.35rem;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }
 
 /* Tablets */
 @media (max-width: 768px) {
-  .menu img {
-    width: 50px;
-    height: 50px;
-  }
-  .menu figure {
-    font-size: 0.9rem;
+  .menu {
+    width: 95%;
+    padding: 0.6rem 0.75rem;
+
+    li {
+      flex: 1 1 68px;
+    }
+
+    img {
+      width: 44px;
+      height: 44px;
+    }
+
+    figure {
+      font-size: 0.82rem;
+    }
   }
 }
 
 /* Celulares pequenos */
 @media (max-width: 480px) {
-  .menu ul {
-    flex-direction: column;
-    gap: 0.5rem;
-  }
+  .menu {
+    bottom: 10px;
+    border-radius: 1rem;
+    padding: 0.5rem;
 
-  .menu li {
-    flex: none;
-    width: 100%;
+    ul {
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      gap: 0.25rem;
+    }
+
+    li {
+      flex: 1 1 0;
+      max-width: none;
+    }
+
+    a,
+    button {
+      padding: 0.25rem;
+    }
+
+    img {
+      width: 34px;
+      height: 34px;
+      margin-bottom: 0.2rem;
+    }
+
+    figure {
+      font-size: 0.7rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu a,
+  .menu button,
+  .menu img,
+  .menu li:has(> :hover) + li > :is(a, button),
+  .menu li:has(> :focus-visible) + li > :is(a, button),
+  .menu li:has(+ li > :hover) > :is(a, button),
+  .menu li:has(+ li > :focus-visible) > :is(a, button) {
+    transition: none;
+    transform: none;
   }
 }

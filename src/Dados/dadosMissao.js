@@ -1,11 +1,11 @@
 export const missoes = [
   {
     id: 1,
-    titulo: "Conhecimentos Gerais",
+    titulo: "Conhecimentos Senai",
     missao: "Advinha quem eu sou",    
     descricao: "Pessoal, hoje vai ter prova",    
     respostaCorreta: "Dorival",
-    status: 'disponivel' 
+    figura: "/src/assets/Dori.png" 
   },
   {
     id: 2,
@@ -13,7 +13,7 @@ export const missoes = [
     missao: "Advinha quem eu sou",   
     descricao: "A bola é minha! Essa frase é conhecida por qual professor(a)?",
     respostaCorreta: "Marcia",
-    status: 'disponivel'
+    figura: "/src/assets/marciaMochila.png"
   },
   {
     id: 3,
@@ -21,7 +21,7 @@ export const missoes = [
     missao: "Advinha quem eu sou",   
     descricao: "O que é um projeto? Qual é o professor que relembra esse conceito todas vezes possíveis?",
     respostaCorreta: "Fernanda",
-    status: 'disponivel'
+    figura: "/src/assets/ferAvatar.png"
   },
   {
     id: 4,
@@ -29,15 +29,15 @@ export const missoes = [
     missao: "Advinha quem eu sou",   
     descricao: "Hellllowwwww Sextooouuuuuuuu, é a frase favorita de qual professor?",
     respostaCorreta: "Mariany",
-    status: 'disponivel'
+    figura: "/src/assets/maryAvatar.png"
   },
   {
     id: 5,
     titulo: "Conhecimentos Gerais",
     missao: "Advinha quem eu sou",   
-    descricao: "E agora com vocês .... os patronos do conhecimento... Vocês",
-    respostaCorreta: "Israel",
-    status: 'disponivel'
+    descricao: "Eventualmente, seu cliente não sabe o que quer",
+    respostaCorreta: "Fernanda",
+    figura:"/src/assets/ferAvatar.png"
   }
   ,
   {
@@ -46,7 +46,7 @@ export const missoes = [
     missao: "Advinha quem eu sou",   
     descricao: "Tem contraste? tem placeholder?",
     respostaCorreta: "Mariany",
-    status: 'disponivel'
+     figura:"/src/assets/maryAvatar.png"
   },
   {
     id: 7,
@@ -54,7 +54,7 @@ export const missoes = [
     missao: "O que eu sou?",   
     descricao: "Toda tabela tem?",
     respostaCorreta: "Chave Primaria",
-    status: 'disponivel'
+     figura: "/src/assets/marciaMochila.png"
   }
   ,
   {
@@ -63,6 +63,14 @@ export const missoes = [
     missao: "O que eu sou?",   
     descricao: "Um codigo de excelecia tem .... code",
     respostaCorreta: "Clean",
-    status: 'disponivel'
+    figira: "/src/assets/Dori.png"
+  },
+   {
+    id: 9,
+    titulo: "Conhecimentos Gerais",
+    missao: "O que eu sou?",   
+    descricao: "E o pix? Cadê?",
+    respostaCorreta: "Michel",
+    figira: "/src/assets/michel.png"
   }
 ];

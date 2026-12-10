@@ -5,39 +5,53 @@ import camera from '../assets/camera_tratado.png';
 import { Link } from 'react-router-dom'
 export function Menu() {
     return (
-        <div className='menu'>
+        <nav className='menu' aria-label="Menu principal do jogo">
             <ul>
-                <Link to = 'missao'>
-                <li>
-                    <figure>
-                        <img src={missao} alt="Missões" />
-                        <figcaption>Missões</figcaption>
-                    </figure>
-                </li>
+                <Link to='missao'>
+                    <li>
+                        <figure>
+                            <img src={missao} alt="Missões" />
+                            <figcaption>Missões</figcaption>
+                        </figure>
+                    </li>
                 </Link>
-                
-                <li>
+
+                <li> <Link to='inventario'>
                     <figure>
                         <img src={bau} alt="Inventário" />
                         <figcaption>Inventário</figcaption>
                     </figure>
-                    
+                </Link>
                 </li>
+
                 <li>
-                    <figure>
-                        <img src={mapa} alt="GeoLocalização" />
-                        <figcaption>GeoLocalização</figcaption>
-                    </figure>
+                    <Link to='#'>
+                        <figure>
+                            <img src={camera} alt="perfil" />
+                            <figcaption>Perfil</figcaption>
+                        </figure>
+                    </Link>
                 </li>
-                 <li>
-                    
-                    <figure>
-                        <img src={camera} alt="camera" />
-                        <figcaption>Camera</figcaption>
-                    </figure>
-                    
+
+                <li>
+                    <Link to='localizacao'>
+                        <figure>
+                            <img src={mapa} alt="GeoLocalização" />
+                            <figcaption>GeoLocalização</figcaption>
+                        </figure>
+                    </Link>
+                </li>
+
+                <li>
+                    <Link to='galeria'>
+                        <figure>
+                            <img src={camera} alt="galeria" />
+                            <figcaption>Galeria</figcaption>
+                        </figure>
+                    </Link>
+
                 </li>
             </ul>
-        </div>
+        </nav>
     )
 }

@@ -20,7 +20,7 @@ export function MissaoModal({ missao, onClose, onConcluir }) {
       setResultado("Resposta correta! Parabéns!");
       setStatus("sucesso");
 
-      // ✅ chama a função de concluir após 1s (tempo para mostrar feedback)
+      //  chama a função de concluir após 1s (tempo para mostrar feedback)
       setTimeout(() => {
         onConcluir(missao.id);
       }, 1000);
@@ -31,11 +31,18 @@ export function MissaoModal({ missao, onClose, onConcluir }) {
   };
 
   return (
-    <dialog open className="modal">
+    <dialog
+      open
+      className="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="titulo-missao"
+      aria-describedby="descricao-missao"
+    >
       <h2 className="titulo" id="titulo-missao">
         {missao.titulo}
       </h2>
-      <p id="descricao-missao">{missao.descricao}</p>
+      <p id="descricao-missao"  aria-describedby="${missao.descricao}">{missao.descricao}</p>
 
       <label htmlFor="resposta" className="sr-only">
         Digite sua resposta
@@ -48,6 +55,7 @@ export function MissaoModal({ missao, onClose, onConcluir }) {
         value={resposta}
         onChange={(e) => setResposta(e.target.value)}
         required
+        aria-required="true"
       />
 
       <div className="modal-botoes">

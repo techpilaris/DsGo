@@ -1,0 +1,43 @@
+@use'./variaveis' as *;
+
+.vazio {
+    color: $claro;
+}
+
+
+
+.figurinha {
+    background-color: $claro;
+    border-radius: $borda-arredondada;
+    padding: 1rem;
+    box-shadow: $sombrasBox;
+    width: 100%;
+    max-width: 250px;
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color:$foco;
+    font-weight: bold;
+    
+
+
+    &:hover {
+        transform: scale(1.01);
+    }
+
+    img {
+        width: 100%;
+        max-width: 150px;
+        margin: 10px;
+    }
+
+}
+
+.sessao{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 1rem auto;
+}

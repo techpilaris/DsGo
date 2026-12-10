@@ -1,0 +1,147 @@
+@use './variaveis' as *;
+
+
+.perfil {
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+  background: $box-fundo;
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  color: $destaque-rosa;
+ 
+ 
+  .camera {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .formularioCadastro {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    max-height: 80vh; /* altura limitada */
+    overflow-y: auto; /* scroll interno */
+    scrollbar-color:$destaque-rosa;
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: $destaque-rosa;
+    border-radius: 10px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+    fieldset {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding: 30px;
+      margin-bottom: 10px;
+      width: 100%;
+      box-sizing: border-box;
+      
+      
+
+      .label-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+
+        label {
+          font-size: 1em;
+          margin-top: 0.5rem;
+        }
+      }
+
+      .caixaTexto {
+        padding: 0.6rem 0.75rem;
+        border-radius: 8px;
+        border: 1px solid #d1d5db;
+        font-size: 0.95rem;
+        box-sizing: border-box;
+        width: 100%;
+      }
+
+      input:focus {
+        outline: none;
+        border-color: $azul-claro;
+        box-shadow: $sombrasBox;
+      }
+
+      .error {
+        color: $erro;
+        font-size: 0.85rem;
+        margin: 0.15rem 0 0.5rem 0;
+      }
+    }
+  }
+}
+
+/* Ícone de informação com tooltip */
+.info-icon {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: $destaque-rosa;
+  border: none;
+  border-radius: 50%;
+  color: #fff;
+  width: 20px;
+  height: 20px;
+  font-size: 0.8rem;
+  cursor: pointer;
+
+  .tooltip {
+    display: none;
+    position: absolute;
+    top: 120%; // fica logo abaixo do botão
+    left: 50%;
+    transform: translateX(-50%);
+    background: $box-fundo;
+    color: $claro;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    width: max-content;
+    max-width: 220px;
+    box-shadow: $sombrasBox;
+    z-index: 10;
+    white-space: normal;
+  }
+
+  &:hover .tooltip,
+  &:focus .tooltip {
+    display: block;
+  }
+}
+
+/* Responsividade */
+@media (max-width: 900px) {
+  .perfil {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  .formularioCadastro fieldset {
+    padding: 15px;
+  }
+}
