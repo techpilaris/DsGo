@@ -1,12 +1,15 @@
-# React + Vite
+Com mais de 15 anos de atuação como docente na área de Tecnologia, dedico minha carreira a transformar conceitos complexos de desenvolvimento web e engenharia de software em aprendizado prático, aplicado e significativo.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Acredito que ensinar programação vai muito além de reproduzir telas de cadastro ou carrinhos de compras: envolve desenvolver raciocínio lógico, arquitetura, experiência do usuário e resolução real de problemas. Em sala de aula, conduzo projetos completos utilizando stacks modernas como React, JavaScript, APIs REST, geolocalização, acessibilidade (WCAG) e boas práticas de engenharia — como o DSGo, uma aplicação gamificada criada para consolidar fundamentos web na prática.
 
-Currently, two official plugins are available:
+Minha experiência combina profundidade técnica, didática clara, liderança de turmas, mentoria de talentos e atualização constante com as demandas do mercado.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Principais frentes de atuação:
 
-## Expanding the ESLint configuration
+Desenvolvimento Web Moderno (React, JavaScript ES6+, HTML5, CSS3/SASS)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Arquitetura de Front-end, Consumo de APIs e Acessibilidade Web (WCAG)
+
+Metodologias Ativas, Gamificação e Aprendizagem Baseada em Projetos (PBL)
+
+Formação, Mentoria e Desenvolvimento de Talentos em Tecnologia
