@@ -25,7 +25,7 @@ export function Menu() {
                 </li>
 
                 <li>
-                    <Link to='#'>
+                    <Link to='perfil'>
                         <figure>
                             <img src={camera} alt="perfil" />
                             <figcaption>Perfil</figcaption>

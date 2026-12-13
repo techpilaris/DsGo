@@ -1,132 +1,301 @@
 import { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
 import { useParams } from "react-router-dom";
-import axios from "axios";
+import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Camera } from "../Componentes/Camera";
+import { obterUsuario, salvarUsuario } from "../Dados/dadosUsuario";
 
-const schema = z.object({
-  nome: z.string(),
-  dataNascimento: z.string(),
-  email: z.string().email(),
-  CEP: z.string(),
-  endereco: z.string(),
-  numero: z.string(),
-  telefone: z.string(),
-  username: z.string(),
-  senha: z.string(),
-  foto: z.string().optional()
+const nomeRegex = /^(?!\s)(?!.*\s$)(?!.*\s{2,})[A-Za-zÀ-ÖØ-öø-ÿ\s]{3,100}$/;
+const telefoneRegex = /^\d{10,11}$/;
+const usernameRegex = /^[^\s]{3,30}$/;
+const senhaRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\w\s]).{8,16}$/;
+
+const schemaEdicao = z.object({
+  nome: z
+    .string()
+    .trim()
+    .min(3, "O nome deve ter pelo menos 3 caracteres")
+    .max(100, "O nome deve ter no máximo 100 caracteres")
+    .regex(
+      nomeRegex,
+      "O nome só pode ter espaços entre os nomes e não deve ter caracteres especiais"
+    ),
+  dataNascimento: z
+    .string()
+    .refine(
+      (val) => {
+        if (!val) return false;
+        const hoje = new Date();
+        const data = new Date(val);
+        return data >= new Date("1900-01-01") && data <= hoje;
+      },
+      { message: "A data não pode ser anterior a 1900 e não pode ser futura" }
+    ),
+  email: z
+    .string()
+    .trim()
+    .email("E-mail inválido")
+    .max(80, "E-mail deve ter no máximo 80 caracteres"),
+  username: z
+    .string()
+    .trim()
+    .min(3, "Usuário deve ter no mínimo 3 caracteres")
+    .max(30, "Usuário deve ter no máximo 30 caracteres")
+    .regex(usernameRegex, "Usuário não pode conter espaços"),
+  password: z
+    .string()
+    .refine(
+      (val) => val === "" || senhaRegex.test(val),
+      "A senha deve ter entre 8 e 16 caracteres, conter letras maiúsculas, minúsculas, números e caracteres especiais, sem espaços"
+    ),
+  CEP: z.string().trim().regex(/^\d{8}$/, "CEP deve conter 8 números"),
+  numero: z
+    .string()
+    .trim()
+    .min(1, "Número é obrigatório")
+    .max(10, "Número deve ter no máximo 10 caracteres"),
+  endereco: z
+    .string()
+    .trim()
+    .max(120, "O endereço deve ter no máximo 120 caracteres")
+    .optional(),
+  telefone: z.string().trim().regex(telefoneRegex, "Telefone inválido"),
+  foto: z.string().optional(),
 });
 
+/**
+ * Página de edição de cadastro de usuário para aulas iniciais de React.
+ * Demonstra pré-preenchimento de formulário, validação com Zod,
+ * captura de foto com componente filho e persistência local sem backend.
+ */
 export function EditarUsuario() {
   const { id } = useParams();
-  const [endereco, setEndereco] = useState("");
-  const [fotoAtual, setFotoAtual] = useState(null);
+  const [usuarioSalvo, setUsuarioSalvo] = useState(() => obterUsuario());
+  const [mensagemSucesso, setMensagemSucesso] = useState("");
 
   const {
     register,
     handleSubmit,
     setValue,
-    watch,
-    formState: { errors }
+    reset,
+    formState: { errors },
   } = useForm({
-    resolver: zodResolver(schema)
+    resolver: zodResolver(schemaEdicao),
+    defaultValues: {
+      nome: usuarioSalvo.nome || "",
+      dataNascimento: usuarioSalvo.dataNascimento || "",
+      email: usuarioSalvo.email || "",
+      username: usuarioSalvo.username || "",
+      password: "",
+      CEP: usuarioSalvo.CEP || "",
+      numero: usuarioSalvo.numero || "",
+      endereco: usuarioSalvo.endereco || "",
+      telefone: usuarioSalvo.telefone || "",
+      foto: usuarioSalvo.foto || "",
+    },
   });
 
   useEffect(() => {
-    axios.get(`http://127.0.0.1:8000/cadastro/${id}/`)
-      .then(res => {
-        const usuario = res.data;
-        setValue("nome", usuario.nome);
-        setValue("dataNascimento", usuario.dataNascimento);
-        setValue("email", usuario.email);
-        setValue("CEP", usuario.CEP);
-        setValue("endereco", usuario.endereco);
-        setValue("numero", usuario.numero);
-        setValue("telefone", usuario.telefone);
-        setValue("username", usuario.username);
-        setValue("senha", usuario.senha);
-        setFotoAtual(usuario.foto); // Foto atual
-      })
-      .catch(err => console.error(err));
-  }, [id]);
+    const atual = obterUsuario();
+    setUsuarioSalvo(atual);
+    reset({
+      nome: atual.nome || "",
+      dataNascimento: atual.dataNascimento || "",
+      email: atual.email || "",
+      username: atual.username || "",
+      password: "",
+      CEP: atual.CEP || "",
+      numero: atual.numero || "",
+      endereco: atual.endereco || "",
+      telefone: atual.telefone || "",
+      foto: atual.foto || "",
+    });
+  }, [id, reset]);
 
-  const CEP = watch("CEP");
+  const buscarEndereco = async (cepValue) => {
+    const cepLimpo = String(cepValue || "").replace(/\D/g, "");
+    if (cepLimpo.length !== 8) return;
 
-  const buscarEndereco = async (CEPValue) => {
-    if (CEPValue.length === 8) {
-      const res = await fetch(`https://viacep.com.br/ws/${CEPValue}/json/`);
-      const data = await res.json();
+    try {
+      const response = await fetch(`https://viacep.com.br/ws/${cepLimpo}/json/`);
+      const data = await response.json();
       if (!data.erro) {
         const enderecoCompleto = `${data.logradouro}, ${data.bairro}, ${data.localidade} - ${data.uf}`;
-        setEndereco(enderecoCompleto);
-        setValue("endereco", enderecoCompleto);
+        setValue("endereco", enderecoCompleto, { shouldValidate: true });
       }
+    } catch (error) {
+      console.error("Erro ao buscar endereço:", error);
     }
   };
 
-  const onSubmit = async (data) => {
-    const formData = new FormData();
-    for (let key in data) {
-      formData.append(key, data[key]);
-    }
+  const onSubmit = (data) => {
+    const atualizado = salvarUsuario({
+      ...(id ? { id: Number(id) || usuarioSalvo.id } : {}),
+      nome: data.nome,
+      dataNascimento: data.dataNascimento,
+      email: data.email,
+      username: data.username,
+      ...(data.password ? { password: data.password } : {}),
+      CEP: data.CEP,
+      numero: data.numero,
+      endereco: data.endereco || "",
+      telefone: data.telefone,
+      foto: data.foto || usuarioSalvo.foto || "",
+    });
 
-    if (data.foto && data.foto.startsWith("data:image")) {
-      const blob = await (await fetch(data.foto)).blob();
-      formData.append("foto", blob, "foto.png");
-    }
-
-    try {
-      await axios.put(`http://127.0.0.1:8000/cadastro/${id}/`, formData, {
-        headers: { "Content-Type": "multipart/form-data" }
-      });
-      alert("Cadastro atualizado com sucesso!");
-    } catch (error) {
-      console.error("Erro:", error.response?.data || error);
-    }
+    setUsuarioSalvo(atualizado);
+    setMensagemSucesso("Cadastro atualizado com sucesso!");
   };
 
   return (
     <main className="corpo">
       <section className="perfil">
-        <h2>Editar Cadastro</h2>
-        <Camera onFotoTirada={(imagem) => setValue("foto", imagem)} />
-        {fotoAtual && (
+        <h2>Perfil — Editar Cadastro</h2>
+
+        <Camera
+          onFotoTirada={(imagem) => {
+            setValue("foto", imagem, { shouldValidate: true });
+            setUsuarioSalvo((prev) => ({ ...prev, foto: imagem }));
+          }}
+        />
+
+        {usuarioSalvo.foto && (
           <div>
-            <h4>Foto atual:</h4>
-            <img src={fotoAtual} alt="Foto atual" width={150} />
+            <p>Foto atual:</p>
+            <img src={usuarioSalvo.foto} alt="Foto atual do perfil" width={140} />
           </div>
         )}
-        <form onSubmit={handleSubmit(onSubmit)}>
-          <input {...register("nome")} placeholder="Nome" />
-          {errors.nome && <p>{errors.nome.message}</p>}
 
-          <input {...register("dataNascimento")} type="date" />
-          {errors.dataNascimento && <p>{errors.dataNascimento.message}</p>}
+        <form
+          className="formularioCadastro"
+          onSubmit={handleSubmit(onSubmit)}
+          noValidate
+        >
+          <fieldset>
+            <legend>Informações Pessoais</legend>
 
-          <input {...register("email")} type="email" />
-          {errors.email && <p>{errors.email.message}</p>}
+            <label htmlFor="nome">Nome:</label>
+            <input
+              id="nome"
+              type="text"
+              placeholder="Ex: Maria Oliveira"
+              className="caixaTexto"
+              aria-required="true"
+              {...register("nome")}
+            />
+            {errors.nome && <p className="error">{errors.nome.message}</p>}
 
-          <input {...register("CEP")} onBlur={(e) => buscarEndereco(e.target.value)} />
-          {errors.CEP && <p>{errors.CEP.message}</p>}
+            <label htmlFor="dataNascimento">Data de Nascimento:</label>
+            <input
+              id="dataNascimento"
+              type="date"
+              placeholder="AAAA-MM-DD"
+              className="caixaTexto"
+              aria-required="true"
+              {...register("dataNascimento")}
+            />
+            {errors.dataNascimento && (
+              <p className="error">{errors.dataNascimento.message}</p>
+            )}
 
-          <input {...register("endereco")} value={endereco} readOnly />
-          {errors.endereco && <p>{errors.endereco.message}</p>}
+            <label htmlFor="email">E-mail:</label>
+            <input
+              id="email"
+              type="email"
+              placeholder="Ex: maria@exemplo.com"
+              className="caixaTexto"
+              aria-required="true"
+              {...register("email")}
+            />
+            {errors.email && <p className="error">{errors.email.message}</p>}
 
-          <input {...register("numero")} />
-          {errors.numero && <p>{errors.numero.message}</p>}
+            <label htmlFor="username">Nome de Usuário:</label>
+            <input
+              id="username"
+              type="text"
+              placeholder="Ex: maria_oliveira"
+              className="caixaTexto"
+              aria-required="true"
+              {...register("username")}
+            />
+            {errors.username && (
+              <p className="error">{errors.username.message}</p>
+            )}
 
-          <input {...register("telefone")} />
-          {errors.telefone && <p>{errors.telefone.message}</p>}
+            <label htmlFor="password">Nova Senha (opcional):</label>
+            <input
+              id="password"
+              type="password"
+              placeholder="Deixe em branco para manter a atual"
+              className="caixaTexto"
+              {...register("password")}
+            />
+            {errors.password && (
+              <p className="error">{errors.password.message}</p>
+            )}
+          </fieldset>
 
-          <input {...register("username")} />
-          {errors.username && <p>{errors.username.message}</p>}
+          <fieldset>
+            <legend>Endereço e Contato</legend>
 
-          <input {...register("senha")} type="password" />
-          {errors.senha && <p>{errors.senha.message}</p>}
+            <label htmlFor="CEP">CEP (somente números):</label>
+            <input
+              id="CEP"
+              type="text"
+              placeholder="Ex: 13140000"
+              className="caixaTexto"
+              maxLength={8}
+              {...register("CEP")}
+              onBlur={(e) => buscarEndereco(e.target.value)}
+            />
+            {errors.CEP && <p className="error">{errors.CEP.message}</p>}
 
-          <button type="submit">Salvar Alterações</button>
+            <label htmlFor="numero">Número:</label>
+            <input
+              id="numero"
+              type="text"
+              placeholder="Ex: 120"
+              className="caixaTexto"
+              maxLength={10}
+              {...register("numero")}
+            />
+            {errors.numero && <p className="error">{errors.numero.message}</p>}
+
+            <label htmlFor="endereco">Endereço:</label>
+            <input
+              id="endereco"
+              type="text"
+              placeholder="Ex: Rua das Flores, Centro, Cidade - UF"
+              className="caixaTexto"
+              {...register("endereco")}
+            />
+            {errors.endereco && (
+              <p className="error">{errors.endereco.message}</p>
+            )}
+
+            <label htmlFor="telefone">Telefone (DDD + número):</label>
+            <input
+              id="telefone"
+              type="text"
+              placeholder="Ex: 19988887777"
+              className="caixaTexto"
+              {...register("telefone")}
+            />
+            {errors.telefone && (
+              <p className="error">{errors.telefone.message}</p>
+            )}
+          </fieldset>
+
+          {mensagemSucesso && <p className="sucesso">{mensagemSucesso}</p>}
+
+          <button
+            type="submit"
+            className="btn-acao"
+            aria-label="Salvar alterações do cadastro"
+          >
+            Salvar Alterações
+          </button>
         </form>
       </section>
     </main>

@@ -18,9 +18,10 @@ export function Rotas() {
       <Route path="/dsgo" element={<DSGo />}>
         <Route path="missao" element={<Missao />} />
         <Route path="inventario" element={<Inventario />} />
+        <Route path="perfil" element={<EditarUsuario />} />
+        <Route path="perfil/:id" element={<EditarUsuario />} />
         <Route path="localizacao" element={<Localizacao />} />
         <Route path="galeria" element={<GaleriaNotificacao />} />
-        <Route path="editarUsuario/:id" element={<EditarUsuario />} />
         <Route path="cadUsuario" element={<CadUsuario />} />
         <Route path="cadMissao" element={<CadMissao />} />
       </Route>

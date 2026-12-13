@@ -1,0 +1,161 @@
+@use "./variaveis" as *;
+
+.corpo {
+  height: 100vh;
+  padding: 1rem 1.25rem 6.5rem; // Reserva a faixa inferior para o menu
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: hidden; // Impede o conteúdo de invadir a área do menu
+  box-sizing: border-box;
+}
+
+.perfil {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 1080px;
+  max-height: calc(100vh - 12rem); // A caixa preta acaba antes dos botões do menu
+  overflow-y: auto; // Rolagem acontece dentro do card, nunca atrás do menu
+  padding: 1.5rem;
+  border-radius: 1.25rem;
+  background: rgba(10, 9, 15, 0.78);
+  border: 1.5px solid rgba(255, 64, 160, 0.45);
+  box-shadow: 0 0 22px rgba(214, 41, 134, 0.2);
+  color: #ffffff;
+  box-sizing: border-box;
+
+  > h2 {
+    width: 100%;
+    margin: 0;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  /* Barra de rolagem discreta combinando com o tema */
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(255, 64, 160, 0.5);
+    border-radius: 999px;
+  }
+}
+
+.formularioCadastro {
+  flex: 1 1 360px;
+  max-width: 520px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  box-sizing: border-box;
+
+  fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0.9rem 1.1rem 1.1rem;
+    border: 1.5px solid rgba(255, 64, 160, 0.55);
+    border-radius: 0.9rem;
+    background: rgba(18, 15, 26, 0.65);
+    box-sizing: border-box;
+  }
+
+  legend {
+    padding: 0 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #f8bbd0;
+  }
+
+  label {
+    margin-top: 0.25rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #f3e5f5;
+  }
+
+  .caixaTexto {
+    width: 100%;
+    padding: 0.52rem 0.75rem;
+    border-radius: 0.55rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: #ffffff;
+    color: #1a1a1a;
+    font-size: 0.9rem;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:focus {
+      outline: none;
+      border-color: #ff40a0;
+      box-shadow: 0 0 0 3px rgba(255, 64, 160, 0.28);
+    }
+
+    &::placeholder {
+      color: #757575;
+    }
+  }
+
+  .error {
+    margin: 0.1rem 0 0;
+    font-size: 0.78rem;
+    color: #ff80ab;
+  }
+
+  .sucesso {
+    margin: 0.2rem 0 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #c77dff;
+  }
+
+  .btn-acao {
+    align-self: flex-end;
+    margin-top: 0.25rem;
+    padding: 0.65rem 1.4rem;
+    border: none;
+    border-radius: 0.65rem;
+    background: linear-gradient(135deg, #d81b60, #8e24aa);
+    color: #ffffff;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(142, 36, 170, 0.35);
+    transition: transform 0.18s ease, filter 0.18s ease;
+
+    &:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .corpo {
+    padding: 0.75rem 0.75rem 6.5rem;
+  }
+
+  .perfil {
+    max-height: calc(100vh - 7.25rem);
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .formularioCadastro {
+    flex: 1 1 100%;
+    max-width: 100%;
+
+    .btn-acao {
+      width: 100%;
+      align-self: stretch;
+    }
+  }
+}
