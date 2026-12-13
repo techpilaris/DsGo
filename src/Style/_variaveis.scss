@@ -1,14 +1,3 @@
-/* _inicial.scss */
-// @use './variaveis' as *;
-$fundo-pagina: #f8fafc;
-$fundo-cartao: #ffffff;
-$texto-principal: #0f172a;
-$texto-secundario: #334155;
-$cor-primaria: #1d4ed8;
-$cor-primaria-hover: #1e3a8a;
-$cor-perigo: #b91c1c;
-$cor-foco: #d97706;
-$borda-suave: #cbd5e1;
 $fundo: #060508;
 $claro: #f0ebeb;
 $card:#dcdff2;
@@ -27,72 +16,51 @@ $amarelo: #facc15; // amarelo acessível
 $borda-arredondada:16px;
 $erro: #b91c1c;
 
-.inicial {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  min-height: 100vh;
-  padding: 1.5rem;
-  gap: 24px;
+* {
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
+}
 
-  .logo {
-    height: clamp(120px, 28vw, 280px);
-    width: auto;
-    max-width: 100%;
-  }
+body {
+  background-color: $fundo;
+  width: 100vw;
+  height: 100vh;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-size: 16px;
 
-  .btnLogin {
-    background: $botao-azul;
-    color: #ffffff;
-    padding: 14px 28px;
-    min-height: 44px;
-    border: none;
-    border-radius: 30px;
-    font-size: 1.1rem;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: $sombrasBox;
-    transition: transform 0.2s, background 0.3s;
-    width: 100%;
-    max-width: 220px;
+}
 
-    &:hover,
-    &:focus-visible {
-      transform: scale(1.04);
-      background: $botao-amarelo;
-      color: #04010f;
-    }
+/* BOTÃO */
+button {
+  margin-top: 1rem;
+  align-self: center;
+  background: $gradiente-rosa;
+  color: $claro;
+  border: none;
+  padding: 0.7rem 1.4rem;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+  gap: 20px;
+}
 
-    &:focus-visible {
-      outline: 3px solid #ffd700;
-      outline-offset: 3px;
-    }
-  }
+button:hover {
+  background: $gradiente-rosa;
+  transform: scale(1.05);
+  gap: 30px;
+}
 
-  @media (max-width: 768px) {
-    flex-direction: column;
-    text-align: center;
+button:focus {
+  outline: 3px solid #4c0f32;
+  outline-offset: 3px;
+}
 
-    h1 {
-      font-size: 2rem;
-    }
-
-    p {
-      font-size: 1rem;
-    }
-  }
-
-  @media (max-width: 480px) {
-    padding: 1rem;
-
-    h1 {
-      font-size: 1.6rem;
-    }
-
-    p {
-      font-size: 0.9rem;
-    }
-  }
+button[disabled],
+.btn-disabled { 
+  color: #0e0404;
+  cursor: not-allowed;
+  opacity: 0.8;
+  background-color: #f3f1f2;
 }

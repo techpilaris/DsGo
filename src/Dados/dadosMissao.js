@@ -1,56 +1,56 @@
 export const missoes = [
   {
     id: 1,
-    titulo: "Conhecimentos Senai",
-    missao: "Advinha quem eu sou",    
-    descricao: "Pessoal, hoje vai ter prova",    
-    respostaCorreta: "Dorival",
+    titulo: "Logica de Programação",
+    missao: "Python",    
+    descricao: "Qual o nome do operador que retorna o resto de uma divisão inteira?",    
+    respostaCorreta: "Módulo",
     figura: "/src/assets/Dori.png" 
   },
   {
     id: 2,
-    titulo: "Conhecimentos Gerais",
-    missao: "Advinha quem eu sou",   
-    descricao: "A bola é minha! Essa frase é conhecida por qual professor(a)?",
-    respostaCorreta: "Marcia",
+    titulo: "Logica de Programação",
+    missao: "Python",   
+    descricao: "Qual o resultado de 10 % 3",
+    respostaCorreta: "1",
     figura: "/src/assets/marciaMochila.png"
   },
   {
     id: 3,
-    titulo: "Conhecimentos Gerais",
-    missao: "Advinha quem eu sou",   
-    descricao: "O que é um projeto? Qual é o professor que relembra esse conceito todas vezes possíveis?",
-    respostaCorreta: "Fernanda",
+    titulo: "Logica de Programação",
+    missao: "Python",   
+    descricao: "Qual o tipo de dado usado para armazenar números inteiros sem casas decimais?",
+    respostaCorreta: "Inteiro",
     figura: "/src/assets/ferAvatar.png"
   },
   {
     id: 4,
-    titulo: "Conhecimentos Gerais",
-    missao: "Advinha quem eu sou",   
-    descricao: "Hellllowwwww Sextooouuuuuuuu, é a frase favorita de qual professor?",
-    respostaCorreta: "Mariany",
+    titulo: "Logica de Programação",
+  missao: "Lógica",   
+    descricao: "Qual o nome do espaço na memória cujo valor pode mudar durante a execução do programa?",
+    respostaCorreta: "Variável",
     figura: "/src/assets/maryAvatar.png"
   },
   {
     id: 5,
-    titulo: "Conhecimentos Gerais",
-    missao: "Advinha quem eu sou",   
-    descricao: "Eventualmente, seu cliente não sabe o que quer",
-    respostaCorreta: "Fernanda",
+    titulo: "Logica de Programação",
+    missao: "Lógica",   
+    descricao: "Qual estrutura condicional executa um bloco apenas quando uma condição é verdadeira?",
+    respostaCorreta: "If",
     figura:"/src/assets/ferAvatar.png"
   }
   ,
   {
     id: 6,
-    titulo: "Conhecimentos Gerais",
-    missao: "Advinha quem eu sou",   
-    descricao: "Tem contraste? tem placeholder?",
-    respostaCorreta: "Mariany",
+    titulo: "Logica de Programação",
+    missao: "Lógica",   
+    descricao: "Qual estrutura de repetição é mais indicada quando se sabe previamente quantas vezes repetir?",
+    respostaCorreta: "For",
      figura:"/src/assets/maryAvatar.png"
   },
   {
     id: 7,
-    titulo: "Conhecimentos Gerais",
+    titulo: "Banco de dados",
     missao: "O que eu sou?",   
     descricao: "Toda tabela tem?",
     respostaCorreta: "Chave Primaria",
@@ -59,18 +59,18 @@ export const missoes = [
   ,
   {
     id: 8,
-    titulo: "Conhecimentos Gerais",
-    missao: "O que eu sou?",   
+    titulo: "Logica de Programação",
+    missao: "Boas Práticas",   
     descricao: "Um codigo de excelecia tem .... code",
     respostaCorreta: "Clean",
     figira: "/src/assets/Dori.png"
   },
    {
     id: 9,
-    titulo: "Conhecimentos Gerais",
-    missao: "O que eu sou?",   
-    descricao: "E o pix? Cadê?",
-    respostaCorreta: "Michel",
+    titulo: "Logica de Programação",
+    missao: "Python",   
+    descricao: "Qual bloco de código reutilizável executa uma tarefa específica e pode receber entradas?",
+    respostaCorreta: "Função",
     figira: "/src/assets/michel.png"
   }
 ];

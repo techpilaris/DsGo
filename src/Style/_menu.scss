@@ -1,24 +1,24 @@
 @use './variaveis' as *;
+@use './variaveis' as *;
 
 .menu {
   position: fixed;
-  bottom: 16px;
+  bottom: 20px;
   left: 50%;
   transform: translateX(-50%);
-  width: min(94%, 820px);
-  background: rgba(0, 0, 0, 0.78);
+  width: 90%;
+  max-width: 800px;
+  background: rgba(0, 0, 0, 0.72);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 1.25rem;
-  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  padding: 0.85rem 1.25rem;
   z-index: 1000;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
 
   ul {
     display: flex;
     justify-content: space-around;
-    align-items: flex-end;
-    gap: 0.75rem;
+    align-items: flex-end; // Alinha pela base para o zoom crescer para cima
+    gap: 1.25rem;
     flex-wrap: wrap;
     list-style: none;
     margin: 0;
@@ -26,44 +26,25 @@
   }
 
   li {
-    flex: 1 1 84px;
-    max-width: 120px;
-    display: flex;
-    justify-content: center;
+    flex: 0 1 auto;
+    text-align: center;
   }
 
-  a,
-  button {
-    min-height: 44px;
-    width: 100%;
+  a {
+    display: block;
     text-decoration: none;
     color: #ffffff;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 0.35rem 0.5rem;
-    border-radius: 0.85rem;
-    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
 
-    &:hover,
-    &:focus-visible {
-      background: rgba(255, 255, 255, 0.14);
-      transform: translateY(-8px) scale(1.14);
+    &:hover figure,
+    &:focus-visible figure {
+      transform: scale(1.25) translateY(-6px);
     }
 
-    &:focus-visible {
-      outline: 3px solid $amarelo;
-      outline-offset: 2px;
+    &:hover figcaption,
+    &:focus-visible figcaption {
+      color: #ffffff;
+      opacity: 1;
     }
-  }
-
-  /* Efeito Dock sutil nos itens adjacentes quando um item recebe hover/foco */
-  li:has(> :hover) + li > :is(a, button),
-  li:has(> :focus-visible) + li > :is(a, button),
-  li:has(+ li > :hover) > :is(a, button),
-  li:has(+ li > :focus-visible) > :is(a, button) {
-    transform: translateY(-4px) scale(1.06);
   }
 
   figure {
@@ -71,37 +52,36 @@
     flex-direction: column;
     align-items: center;
     margin: 0;
-    color: #ffffff;
+    color: rgba(255, 255, 255, 0.85);
     font-size: 0.95rem;
-    font-weight: 600;
+    transform-origin: bottom center;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease;
+    will-change: transform;
   }
 
   img {
-    width: 54px;
-    height: 54px;
+    width: 58px;
+    height: 58px;
     object-fit: contain;
-    margin-bottom: 0.35rem;
-    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    margin-bottom: 0.4rem;
+  }
+
+  figcaption {
+    line-height: 1.2;
+    transition: opacity 0.2s ease;
   }
 }
 
 /* Tablets */
 @media (max-width: 768px) {
   .menu {
-    width: 95%;
-    padding: 0.6rem 0.75rem;
-
-    li {
-      flex: 1 1 68px;
-    }
-
     img {
-      width: 44px;
-      height: 44px;
+      width: 48px;
+      height: 48px;
     }
 
     figure {
-      font-size: 0.82rem;
+      font-size: 0.85rem;
     }
   }
 }
@@ -109,47 +89,40 @@
 /* Celulares pequenos */
 @media (max-width: 480px) {
   .menu {
-    bottom: 10px;
-    border-radius: 1rem;
-    padding: 0.5rem;
+    bottom: 12px;
+    padding: 0.75rem;
 
     ul {
-      flex-wrap: nowrap;
-      justify-content: space-between;
-      gap: 0.25rem;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.5rem;
     }
 
     li {
-      flex: 1 1 0;
-      max-width: none;
+      width: 100%;
+      text-align: left;
     }
 
-    a,
-    button {
-      padding: 0.25rem;
-    }
+    a {
+      padding: 0.35rem 0.5rem;
 
-    img {
-      width: 34px;
-      height: 34px;
-      margin-bottom: 0.2rem;
+      &:hover figure,
+      &:focus-visible figure {
+        // No mobile, um deslocamento lateral leve fica mais natural que subir para fora da barra
+        transform: scale(1.08) translateX(4px);
+      }
     }
 
     figure {
-      font-size: 0.7rem;
+      flex-direction: row;
+      gap: 0.75rem;
+      transform-origin: left center;
     }
-  }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .menu a,
-  .menu button,
-  .menu img,
-  .menu li:has(> :hover) + li > :is(a, button),
-  .menu li:has(> :focus-visible) + li > :is(a, button),
-  .menu li:has(+ li > :hover) > :is(a, button),
-  .menu li:has(+ li > :focus-visible) > :is(a, button) {
-    transition: none;
-    transform: none;
+    img {
+      width: 36px;
+      height: 36px;
+      margin-bottom: 0;
+    }
   }
 }

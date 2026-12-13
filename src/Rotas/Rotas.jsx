@@ -9,7 +9,7 @@ import { Camera } from "../Componentes/Camera";
 //import {Localizacao } from '../Paginas/Localizacao';
 import { CadUsuario } from '../Paginas/CadUsuario';
 //import { GaleriaFotos } from '../Paginas/GaleriaFotos';
-import { EditarUsuario } from "../Paginas/EditarUSuario";
+import { EditarUsuario } from "../Paginas/EditarUsuario";
 import { CadMissao } from '../Paginas/CadMissao';
 //import { NovaLocalizacao } from '../Paginas/NovaLocalizacao';
 import { Jogo1 } from '../Paginas/Jogo1';
