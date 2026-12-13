@@ -47,6 +47,11 @@ function RecenterMap({ coords }) {
   return null;
 }
 
+/**
+ * Componente de mapa estilo Google Maps usando camadas gratuitas sem token:
+ * - Padrão: OpenStreetMap
+ * - Satélite: Esri World Imagery
+ */
 export function Mapa({ coords }) {
   const lat = Number(coords?.latitude);
   const lng = Number(coords?.longitude);

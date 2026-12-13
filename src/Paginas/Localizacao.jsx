@@ -2,6 +2,11 @@ import { useState } from "react";
 import { Mapa } from "../Componentes/Mapa";
 
 
+/**
+ * Página de GeoLocalização para aulas iniciais de React.
+ * Permite digitar latitude e longitude ou obter a localização atual
+ * com alta precisão (enableHighAccuracy) e renderizar no mapa gratuito.
+ */
 export function Localizacao() {
   const [latitudeInput, setLatitudeInput] = useState("");
   const [longitudeInput, setLongitudeInput] = useState("");
@@ -10,6 +15,7 @@ export function Localizacao() {
     longitude: null,
   });
   const [erro, setErro] = useState("");
+  const [carregandoGps, setCarregandoGps] = useState(false);
 
   const validarEExibirCoordenadas = (latRaw, lngRaw) => {
     const lat = Number(String(latRaw).replace(",", ".").trim());
@@ -41,19 +47,31 @@ export function Localizacao() {
     }
 
     setErro("");
+    setCarregandoGps(true);
+
     navigator.geolocation.getCurrentPosition(
       (posicao) => {
         const lat = posicao.coords.latitude.toFixed(6);
         const lng = posicao.coords.longitude.toFixed(6);
+
         setLatitudeInput(lat);
         setLongitudeInput(lng);
         setCoordenadasMapa({
           latitude: Number(lat),
           longitude: Number(lng),
         });
+        setCarregandoGps(false);
       },
       (err) => {
-        setErro(`Não foi possível obter sua localização: ${err.message}`);
+        setCarregandoGps(false);
+        setErro(
+          `Não foi possível obter sua localização exata (${err.message}). Preencha latitude e longitude manualmente.`
+        );
+      },
+      {
+        enableHighAccuracy: true,
+        timeout: 10000,
+        maximumAge: 0,
       }
     );
   };
@@ -104,10 +122,11 @@ export function Localizacao() {
               type="button"
               className="gmaps-btn-gps"
               onClick={usarLocalizacaoAtual}
+              disabled={carregandoGps}
               title="Usar minha localização atual"
               aria-label="Usar minha localização atual"
             >
-              ◎
+              {carregandoGps ? "..." : "◎"}
             </button>
           </form>
 
