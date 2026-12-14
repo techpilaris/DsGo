@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Camera } from "../Componentes/Camera";
 import { obterUsuario, salvarUsuario } from "../Dados/dadosUsuario";
 
+
 const nomeRegex = /^(?!\s)(?!.*\s$)(?!.*\s{2,})[A-Za-zÀ-ÖØ-öø-ÿ\s]{3,100}$/;
 const telefoneRegex = /^\d{10,11}$/;
 const usernameRegex = /^[^\s]{3,30}$/;
@@ -153,19 +154,25 @@ export function EditarUsuario() {
       <section className="perfil">
         <h2>Perfil — Editar Cadastro</h2>
 
-        <Camera
-          onFotoTirada={(imagem) => {
-            setValue("foto", imagem, { shouldValidate: true });
-            setUsuarioSalvo((prev) => ({ ...prev, foto: imagem }));
-          }}
-        />
+        <div className="area-camera">
+          <Camera
+            onFotoTirada={(imagem) => {
+              setValue("foto", imagem, { shouldValidate: true });
+              setUsuarioSalvo((prev) => ({ ...prev, foto: imagem }));
+            }}
+          />
 
-        {usuarioSalvo.foto && (
-          <div>
-            <p>Foto atual:</p>
-            <img src={usuarioSalvo.foto} alt="Foto atual do perfil" width={140} />
-          </div>
-        )}
+          {usuarioSalvo.foto && (
+            <div className="foto-capturada">
+              <p>Foto tirada:</p>
+              <img
+                src={usuarioSalvo.foto}
+                alt="Foto capturada do perfil"
+                width={160}
+              />
+            </div>
+          )}
+        </div>
 
         <form
           className="formularioCadastro"
